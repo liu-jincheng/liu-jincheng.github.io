@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# GitHub Pages cannot set X-Robots-Tag headers directly,
+# so the site also includes page-level noindex meta tags.
