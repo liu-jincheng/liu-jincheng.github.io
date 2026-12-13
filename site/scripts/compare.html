@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>刘晋成 · 双屏预览</title>
+<style>
+*{box-sizing:border-box}body{background:#ecebe6;color:#252524;margin:0;font:14px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}header{padding:18px 3%;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:white}header strong{margin-right:auto;font-size:17px}select,a{font:inherit;color:inherit;max-width:100%}select{padding:6px 11px;border:1px solid #b5b5ad;border-radius:7px;background:white}main{display:grid;grid-template-columns:minmax(0,1fr) min(30%,390px);padding:22px 3%;gap:2vw}p{margin:0 0 10px;color:#555551;font-weight:500}section{min-width:0}.frame{overflow:hidden;border-radius:10px;box-shadow:0 2px 10px #0001;background:white}iframe{border:none;display:block;transform-origin:left top}small{display:block;margin:8px 3% 24px;color:#555551}@media(max-width:800px){main{grid-template-columns:100%}header strong{width:100%}section:last-child{max-width:390px;width:100%}}
+</style>
+</head>
+<body>
+<header><strong>Jincheng Liu　/　双屏预览</strong>
+<label>语言 <select id="language"><option value="">English</option><option value="zh/">中文</option></select></label>
+<label>页面 <select id="path">
+<option value="">首页</option><option value="projects/">项目</option><option value="projects/audilect-ai-auditing-assistant/">Audilect</option><option value="about/">关于</option><option value="cv/">简历</option><option value="gallery/">影像</option><option value="blog/">文章</option><option value="blog/ai-auditing-workflow-notes/">文章详情</option><option value="contact/">联系</option>
+</select></label>
+<a href="index.html" id="full">全宽浏览 ↗</a></header>
+<main>
+<section><p>桌面 · 1440 × 1000</p><div class="frame"><iframe width="1440" height="1000" title="桌面版"></iframe></div></section>
+<section><p>手机 · 390 × 844</p><div class="frame"><iframe width="390" height="844" title="手机版"></iframe></div></section>
+</main>
+<small>两个窗口可以分别滚动和点击。上方菜单可同步切换页面，预览按窗口大小等比缩放。</small>
+<script>
+const views = document.querySelectorAll('iframe')
+const select = id=>document.getElementById(id)
+function sync(){
+  const src=select('language').value+select('path').value+'index.html'
+  select('full').href=src
+  views.forEach(view=>view.src=src)
+}
+function fit(){
+  views.forEach(view=>{
+    const scale=Math.min(1,view.parentElement.clientWidth/Number(view.width))
+    view.style.transform='scale('+scale+')'
+    view.parentElement.style.height=Number(view.height)*scale+'px'
+  })
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=sync)
+window.addEventListener('resize',fit)
+sync()
+fit()
+</script>
+</body></html>

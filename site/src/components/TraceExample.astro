@@ -1,0 +1,35 @@
+---
+import {bi,type Lang} from '../data/site'
+interface Props {lang:Lang}
+const { lang }=Astro.props
+const t=(en:string,zh:string)=>bi(en,zh)[lang]
+---
+<aside class="trace" aria-label={t('Illustrative evidence check','核验示例')}>
+  <div class="eyebrow">{t('Design example · Fictional data','设计示例 · 虚构数据')}</div>
+  <h2>{t('Which figure belongs in the working paper?','底稿里应该填哪个金额？')}</h2>
+  <p>{t('The draft lists ¥12,000 as cash received. Open each source to check what that amount represents.','底稿草稿将 12,000 元记为已收款。展开两份材料，看看这个金额究竟代表什么。')}</p>
+  <details>
+    <summary>{t('01   Sales agreement','01   销售合同')}</summary>
+    <p>{t('The order totals ¥12,000. The buyer pays ¥8,000 upfront and the remaining ¥4,000 on delivery.','合同总价为 12,000 元。买方先付 8,000 元，交付后再付余款 4,000 元。')}</p>
+  </details>
+  <details>
+    <summary>{t('02   Bank receipt','02   银行回单')}</summary>
+    <p>{t('The receipt records a single payment of ¥8,000 for the same order.','同一订单的银行回单显示一笔 8,000 元的入账。')}</p>
+  </details>
+  <details>
+    <summary>{t('Review note','查看复核意见')}</summary>
+    <p>{t('The agreement supports the contract total. The receipt supports ¥8,000 received. Ask for evidence of the balance before recording the full amount as collected.','合同支持的是总价，回单能证实的收款为 8,000 元。将全款列为已收之前，还需核对剩余 4,000 元的收款依据。')}</p>
+  </details>
+</aside>
+<style>
+.trace {background:#f2efe8;border-radius:18px;padding:clamp(24px,4vw,60px);margin:0}
+.trace h2 {margin:22px 0 15px;font-size:clamp(29px,3.1vw,48px)}
+.trace p {max-width:68ch;font-size:17px}
+.trace>p {margin-bottom:28px}
+details {border-top:1px solid #ccc7bc}
+summary {font-weight:500;display:flex;align-items:center;justify-content:space-between;padding:16px 0;cursor:pointer;list-style:none;white-space:pre-wrap}
+summary::-webkit-details-marker {display:none}
+summary:after {content:"+";font-size:22px}
+details[open] summary:after {content:"−"}
+details p {padding:0 0 20px}
+</style>

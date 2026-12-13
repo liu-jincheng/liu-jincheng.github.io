@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro'
+import type { Lang } from '../data/site'
+import type { experience } from '../data/profile'
+interface Props {lang:Lang; items:typeof experience; title:string}
+const {items,lang,title}=Astro.props
+---
+<section class="entries">
+  <h2>{title}</h2>
+  <div>{items.map(([year,name,body,url])=>
+    <div class="entry">
+      <span class="meta">{year}</span>
+      <div><h3>{url ? <a class="inline" href={url}>{name[lang]} <Icon/></a>:name[lang]}</h3>
+      <p>{body[lang]}</p></div>
+    </div>
+  )}</div>
+</section>

@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content'
+import { link, type Lang } from '../data/site'
+import Icon from './Icon.astro'
+interface Props { lang:Lang; limit?:number }
+const {lang,limit}=Astro.props
+const Heading=limit?'h3':'h2'
+const posts=(await getCollection('blog')).filter(p=>p.id.startsWith(lang+'/')).sort((a,b)=>+b.data.date-+a.data.date).slice(0,limit)
+---
+<div class="list">{posts.map(({data,id})=>
+  <a class="row" href={link(lang,'blog/'+id.split('/')[1])}>
+    <time class="meta" datetime={data.date.toISOString()}>{data.date.toISOString().slice(0,10)}</time>
+    <div><Heading class="row-title">{data.title}</Heading><p>{data.excerpt}</p></div>
+    <Icon name="right"/>
+  </a>
+)}</div>

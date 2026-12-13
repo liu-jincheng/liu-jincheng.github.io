@@ -1,0 +1,74 @@
+---
+import '../styles/global.css'
+import {type Lang, type Page, labels, link, bi, email, github} from '../data/site'
+import Icon from '../components/Icon.astro'
+interface Props {lang:Lang; active:Page; route:string; heading:string; description:string}
+const {lang,active,route,heading,description}=Astro.props
+const t=(en:string,zh:string)=>bi(en,zh)[lang]
+const href=(page='')=>link(lang,page)
+const items: Page[]=['home','projects','about','blog','gallery','cv']
+const alt=lang==='en'?'zh':'en'
+const title=active==='home'?heading:heading+t(' — Jincheng Liu',' — 刘晋成')
+const canonical=new URL(href(route),Astro.site)
+---
+<!doctype html>
+<html lang={t('en','zh-Hans')}>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, max-image-preview:none"/>
+    <meta name="description" content={description}/>
+    <meta name="theme-color" content="#f9f7f2"/>
+    <title>{title}</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml"/>
+    <link rel="canonical" href={canonical}/>
+    <link rel="alternate" hreflang="en" href={new URL(link('en',route),Astro.site)}/>
+    <link rel="alternate" hreflang="zh-Hans" href={new URL(link('zh',route),Astro.site)}/>
+    <meta property="og:type" content={route.startsWith('blog/')?'article':'website'}/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:url" content={canonical}/>
+    <meta property="og:image" content={new URL('/art/ridge.webp',Astro.site)}/>
+  </head>
+  <body id="top" class:list={{home:active==='home'}}>
+    <a class="skip" href="#content">{t('Skip to content','跳到正文')}</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={href()} aria-label={t('Jincheng Liu home','刘晋成首页')}><img src="/mark.svg" width="53" height="40" alt=""/></a>
+        <nav id="nav" aria-label={t('Main','主导航')}>
+          {items.map(key=><a href={href(key==='home'?'':key)} aria-current={key===active?'page':undefined}>{labels[key][lang]}</a>)}
+        </nav>
+        <div class="tools">
+          <a class="locale" lang={alt} hreflang={alt} href={link(alt,route)}><Icon name="globe"/>{t('中文','EN')}</a>
+          <a class="contact" href={href('contact')}>{labels.contact[lang]}<Icon/></a>
+          <button hidden class="menu" aria-controls="nav" aria-expanded="false" aria-label={t('Menu','菜单')}><Icon name="menu"/><Icon name="close"/></button>
+        </div>
+      </div>
+    </header>
+    <main id="content"><slot/></main>
+    <footer class="wrap">
+      <div><span>© 2026 {t('Jincheng Liu','刘晋成')}</span><span class="place">Guangzhou, CN</span></div>
+      <div><a href={github}>GitHub <Icon/></a><a href={'mailto:'+email}>{t('Email','邮箱')} <Icon/></a><a href="#top" aria-label={t('Back to top','回到顶部')}><Icon name="up"/></a></div>
+    </footer>
+    <script is:inline>
+      const menu=document.querySelector('.menu'), nav=document.querySelector('#nav')
+      menu.hidden=false
+      function toggleMenu(open){
+        menu.setAttribute('aria-expanded',String(open))
+        nav.classList.toggle('open',open)
+      }
+      menu.addEventListener('click',()=>{
+        const open = !nav.classList.contains('open')
+        toggleMenu(open)
+        if(open)nav.querySelector('a').focus()
+      })
+      window.matchMedia('(max-width:900px)').addEventListener('change',()=>toggleMenu(false))
+      document.addEventListener('keydown',e=>{
+        if(e.key==='Escape' && nav.classList.contains('open')){toggleMenu(false);menu.focus()}
+      })
+      for (const event of ['click','focusin']) document.addEventListener(event,e=>{
+        if(!e.target.closest('header')) toggleMenu(false)
+      })
+    </script>
+  </body>
+</html>

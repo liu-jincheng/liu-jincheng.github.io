@@ -1,0 +1,15 @@
+---
+export function getStaticPaths(){
+  const routes=['archives','archives/2023','archives/2023/09','archives/2025','archives/2025/02','categories','categories/AI','tag','tags/AI','tags/模型压缩']
+  return [
+    ...routes.map(legacy=>({params:{legacy},props:{to:'/blog/'}})),
+    {params:{legacy:'2023/09/06/hello-world'},props:{to:'/blog/hello-world/'}},
+    {params:{legacy:'2025/02/16/模型压缩的常见三种方式'},props:{to:'/zh/blog/model-compression/'}}
+  ]
+}
+const {to}=Astro.props
+---
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>Writing — Jincheng Liu</title>
+<meta name="robots" content="noindex, nofollow"/><meta http-equiv="refresh" content={'0;url='+to}/><link rel="canonical" href={new URL(to,Astro.site)}/></head>
+<body><a href={to}>Continue to the archive</a></body></html>

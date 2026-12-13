@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro'
+import { projects } from '../data/projects'
+import { link, type Lang } from '../data/site'
+interface Props {lang:Lang; all?:boolean}
+const {lang,all}=Astro.props
+const Heading=all?'h2':'h3'
+---
+<div class="cards">
+  {projects.filter(p=>p.art).map(p=>
+    <a class="card" href={link(lang,'projects/'+p.slug)}>
+      <div class="cover">
+        <img src={'/art/'+p.art+'.webp'} alt="" width="716" height="724"/>
+        <span class="stamp"><Icon/></span>
+      </div>
+      <Heading class="project-name">{p.name[lang]}</Heading>
+      <p>{p.intro[lang]}</p>
+    </a>
+  )}
+</div>
+{all && <div class="list">
+  {projects.filter(p=>!p.art).map(p=><a class="row" href={link(lang,'projects/'+p.slug)}>
+    <span class="meta">{p.date || p.field[lang]}</span>
+    <div><h2 class="row-title">{p.name[lang]}</h2><p>{p.intro[lang]}</p></div><Icon/>
+  </a>)}
+</div>}

@@ -1,0 +1,64 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content'
+import type { GetStaticPaths } from 'astro'
+import Shell from '../layouts/Shell.astro'
+import Home from '../views/Home.astro'
+import Profile from '../views/Profile.astro'
+import Gallery from '../views/Gallery.astro'
+import Case from '../views/Case.astro'
+import Projects from '../components/Projects.astro'
+import Writing from '../components/Writing.astro'
+import Icon from '../components/Icon.astro'
+import {type Page,type Lang, langs, labels, bi, link, summary, email, github} from '../data/site'
+import {projects,type Project} from '../data/projects'
+
+interface Props {lang:Lang; route:string; active:Page; item?:Project; post?:CollectionEntry<'blog'>}
+export const getStaticPaths = (async()=>{
+  const posts=await getCollection('blog')
+  return langs.flatMap(lang=>{
+    const page=(active:Page,route:string,extras:Partial<Props>={})=>({
+      params:{path:link(lang,route).slice(1,-1)||undefined},
+      props:{lang,active,route,...extras}
+    })
+    return [
+      ...Object.keys(labels).map(k=>page(k as Page,k==='home'?'':k)),
+      ...projects.map(item=>page('projects','projects/'+item.slug,{item})),
+      ...posts.filter(p=>p.id.startsWith(lang+'/')).map(post=>page('blog','blog/'+post.id.split('/')[1],{post}))
+    ]
+  })
+}) satisfies GetStaticPaths
+const {lang,active,route,item,post}=Astro.props
+const t=(en:string,zh:string)=>bi(en,zh)[lang]
+const descriptions={
+  home:summary[lang],
+  about:t('From accounting and computer science to designing tools for auditors.','从会计与计算机科学出发，为审计人员设计工具。'),
+  cv:t('Experience, education, research and selected honors.','工作经历、教育、科研与部分荣誉。'),
+  projects:t('Tools for audit, financial research and the people behind the numbers.','为审计、金融研究和处理数据的人开发的工具。'),
+  blog:t('Notes on building AI systems and working with financial documents.','关于 AI 系统开发与财务文档处理的笔记。'),
+  gallery:t('Presentations, campus life and the occasional violin solo.','路演、校园生活，还有舞台上的小提琴。'),
+  contact:t('I welcome conversations about audit technology, AI engineering and new products.','欢迎交流审计科技、AI 工程和新产品。')
+}
+const heading=item?.name[lang]??post?.data.title??(active==='home'?t('Jincheng Liu — AI Systems Engineer & Founder','刘晋成 — AI 系统工程师与创业者'):labels[active][lang])
+const description=item?.intro[lang]??post?.data.excerpt??descriptions[active]
+const Content=post?(await render(post)).Content:null
+---
+<Shell {lang} {active} {route} {heading} {description}>
+  {active==='home' ? <Home {lang}/> :
+    item ? <Case {lang} {item}/> :
+    post && Content ? <article class="wrap inner article">
+      <a class="text-link" href={link(lang,'blog')}><Icon name="left"/>{t('All writing','全部文章')}</a>
+      <div class="page-head"><time class="meta" datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0,10)}</time><h1>{heading}</h1></div>
+      <div class="prose"><Content/></div>
+    </article> :
+    active==='about'||active==='cv' ? <Profile {lang} cv={active==='cv'}/> :
+    <div class="wrap inner">
+      <div class="page-head"><h1>{heading}<span>.</span></h1><p class="lead">{description}</p></div>
+      {active==='projects' && <Projects {lang} all/>}
+      {active==='blog' && <Writing {lang}/>}
+      {active==='gallery' && <Gallery {lang}/>}
+      {active==='contact' && <div class="list channels">
+        <a class="row" href={'mailto:'+email}><span class="meta">{t('Email','邮箱')}</span><h2>{email}</h2><Icon/></a>
+        <a class="row" href={github}><span class="meta">GitHub</span><h2>liu-jincheng</h2><Icon/></a>
+      </div>}
+    </div>}
+</Shell>

@@ -1,0 +1,41 @@
+---
+import {gallery,type Lang,bi} from '../data/site'
+import Icon from '../components/Icon.astro'
+interface Props {lang:Lang}
+const {lang}=Astro.props
+const t=(en:string,zh:string)=>bi(en,zh)[lang]
+---
+<div class="photos">
+  {gallery.map(([slug,year,caption],index)=><figure>
+    <a href={'/gallery/'+slug+'.webp'} class="photo"><img loading={index>2?'lazy':'eager'} src={'/gallery/'+slug+'.webp'} alt={caption[lang]}/><span class="stamp"><Icon name="expand"/></span></a>
+    <figcaption>{caption[lang]} <span class="meta">{year}</span></figcaption>
+  </figure>)}
+</div>
+<dialog aria-labelledby="photo-label">
+  <form method="dialog"><button aria-label={t('Close','关闭')}><Icon name="close"/></button></form>
+  <img alt=""/>
+  <div class="slide-bar"><button data-step="-1" aria-label={t('Previous photo','上一张')}><Icon name="left"/></button>
+  <span id="photo-label" aria-live="polite"></span>
+  <button data-step="1" aria-label={t('Next photo','下一张')}><Icon name="right"/></button></div>
+</dialog>
+<script is:inline>
+  const dialog=document.querySelector('dialog'), photos=Array.from(document.querySelectorAll('.photo'))
+  let current=0
+  function show(i){
+    current=(i+photos.length)%photos.length
+    const source=photos[current].querySelector('img')
+    dialog.querySelector('img').src=source.src
+    dialog.querySelector('img').alt=source.alt
+    document.querySelector('#photo-label').textContent=source.alt
+  }
+  photos.forEach((a,i)=>a.onclick=e=>{
+    if(!dialog.showModal || e.metaKey || e.ctrlKey)return
+    e.preventDefault();show(i);dialog.showModal()
+  })
+  dialog.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>show(current+Number(b.dataset.step)))
+  dialog.onkeydown=e=>{
+    if(e.key==='ArrowLeft')show(current-1)
+    if(e.key==='ArrowRight')show(current+1)
+  }
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+</script>
