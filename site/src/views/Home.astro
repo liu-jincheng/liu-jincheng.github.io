@@ -1,5 +1,5 @@
 ---
-import {link,bi,type Lang} from '../data/site'
+import {link,bi,type Lang,campusPhoto} from '../data/site'
 import Projects from '../components/Projects.astro'
 import Entries from '../components/Entries.astro'
 import Icon from '../components/Icon.astro'
@@ -10,14 +10,18 @@ const {lang}=Astro.props
 const t=(en:string,zh:string)=>bi(en,zh)[lang]
 ---
 <section class="hero">
-  <img class="landscape" fetchpriority="high" src="/art/ridge.webp" width="2041" height="770" alt=""/>
-  <div class="wrap">
-    <div class="eyebrow">{t('AI Systems Engineer & Founder','AI 系统工程师 · 创业者')}</div>
-    <h1>{t('Jincheng Liu','刘晋成')}<span>.</span></h1>
-    <p>{t('I build AI systems for audit and finance.','我为审计和金融场景开发 AI 系统。')}<br/>{t('I co-founded Audilect and study accounting and computer science at Sun Yat-sen University.','Audilect 全链智审联合创始人，中山大学会计学本科生，辅修计算机科学。')}</p>
-    <div class="actions">
-      <a class="button" href="#work">{t('View projects','查看项目')} <Icon name="down"/></a>
-      <a class="text-link" href={link(lang,'about')}>{t('More about me','关于我')} <Icon/></a>
+  <div class="wrap hero-layout">
+    <div>
+      <div class="eyebrow">{t('AI Systems Engineer & Founder','AI 系统工程师 · 创业者')}</div>
+      <h1>{t('Jincheng Liu','刘晋成')}<span>.</span></h1>
+      <p>{t('I build AI systems for audit and finance.','我为审计和金融场景开发 AI 系统。')}<br/>{t('I co-founded Audilect and study accounting and computer science at Sun Yat-sen University.','Audilect 全链智审联合创始人，中山大学会计学本科生，辅修计算机科学。')}</p>
+      <div class="actions">
+        <a class="button" href="#work">{t('View projects','查看项目')} <Icon name="down"/></a>
+        <a class="text-link" href={link(lang,'about')}>{t('More about me','关于我')} <Icon/></a>
+      </div>
+    </div>
+    <div class="campus">
+      <img src={campusPhoto.src} alt={campusPhoto.alt[lang]} width={campusPhoto.width} height={campusPhoto.height} fetchpriority="high"/>
     </div>
   </div>
 </section>

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css'
-import {type Lang, type Page, labels, link, bi, email, github} from '../data/site'
+import {type Lang, type Page, labels, link, bi, email, github, campusPhoto} from '../data/site'
 import Icon from '../components/Icon.astro'
 interface Props {lang:Lang; active:Page; route:string; heading:string; description:string}
 const {lang,active,route,heading,description}=Astro.props
@@ -28,7 +28,7 @@ const canonical=new URL(href(route),Astro.site)
     <meta property="og:title" content={title}/>
     <meta property="og:description" content={description}/>
     <meta property="og:url" content={canonical}/>
-    <meta property="og:image" content={new URL('/art/ridge.webp',Astro.site)}/>
+    <meta property="og:image" content={new URL(active==='home'||active==='about'?campusPhoto.src:'/art/ridge.webp',Astro.site)}/>
   </head>
   <body id="top" class:list={{home:active==='home'}}>
     <a class="skip" href="#content">{t('Skip to content','跳到正文')}</a>
@@ -40,7 +40,7 @@ const canonical=new URL(href(route),Astro.site)
         </nav>
         <div class="tools">
           <a class="locale" lang={alt} hreflang={alt} href={link(alt,route)}><Icon name="globe"/>{t('中文','EN')}</a>
-          <a class="contact" href={href('contact')}>{labels.contact[lang]}<Icon/></a>
+          <a class="contact" href={href('contact')} aria-current={active==='contact'?'page':undefined}>{labels.contact[lang]}<Icon/></a>
           <button hidden class="menu" aria-controls="nav" aria-expanded="false" aria-label={t('Menu','菜单')}><Icon name="menu"/><Icon name="close"/></button>
         </div>
       </div>

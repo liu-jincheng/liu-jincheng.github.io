@@ -22,6 +22,11 @@ for(const base of ['dist','offline']){
     const alt=zh?file.slice(3):'zh/'+file
     assert(files.includes(alt))
     assert(html.includes('<html lang="'+(zh?'zh-Hans':'en')+'">'))
+    if (/^(zh\/)?(about\/)?index\.html$/.test(file)) {
+      const campus = html.match(/<img\b[^>]*src="[^"]*art\/campus\.webp"[^>]*>/)?.[0]
+      assert(campus && /alt="[^"]+"/.test(campus), 'Missing campus photo or description on '+file)
+      assert(html.includes('property="og:image" content="https://liu-jincheng.github.io/art/campus.webp"'),file)
+    }
     assert.equal(html.match(/<h1[ >]/g)?.length,1,file)
     assert(html.includes('id="content"') && html.includes('rel="canonical"') && html.includes('name="description"'))
     const title=html.match(/<title>(.*?)<\/title>/)[1]

@@ -10,6 +10,10 @@ export const labels = {
 export type Page = keyof typeof labels
 export const email = 'liujch73@mail2.sysu.edu.cn'
 export const github = 'https://github.com/liu-jincheng'
+export const campusPhoto = {
+  src: '/art/campus.webp', width: 800, height: 1067,
+  alt: bi('Jincheng Liu walking on campus at Sun Yat-sen University','刘晋成背着蓝色背包走在中山大学校园里')
+}
 export const summary = bi('Jincheng Liu, co-founder of Audilect. AI systems for audit, financial research and sustainability reporting.', '刘晋成，Audilect 全链智审联合创始人。关注审计、金融研究与可持续发展披露中的 AI 系统。')
 export const sources = {
   audit: 'https://bus.sysu.edu.cn/article/12647',

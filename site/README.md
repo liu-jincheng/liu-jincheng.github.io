@@ -23,7 +23,7 @@ Both `dist/` and `offline/` are disposable generated output directories. Only `d
 - `src/content/blog/{en,zh}/` holds paired Markdown files. Use the same slug in each locale. The schema requires title, date and excerpt.
 - `src/pages/[...path].astro` generates both language trees. The language switch links to the equivalent page. `[...legacy].astro` maps the old Hexo archive URLs to the relevant article or index.
 - `src/layouts/Shell.astro` and `src/styles/global.css` define navigation, metadata, typography, reduced motion and print styles. The noindex directives and crawler exclusions are intentional. They do not restrict who can read a public URL.
-- The landscape and three abstract covers are original generated illustrations, not product screenshots. The campus and gallery photography comes from the original portfolio. Images are local WebP files. The audit exercise uses fictional figures.
+- The landscape and three abstract covers are original generated illustrations, not product screenshots. The home and about pages share the original campus photograph via `campusPhoto` in `src/data/site.ts`. The landscape appears on the contact page. Gallery photos come from the original portfolio. Images are local WebP files. The audit exercise uses fictional figures.
 - The online CV omits private contact details and source documents. Only publish information cleared for the public repository. Avoid putting confidential information in comments or in an unlinked file.
 
 ## Checks

@@ -1,5 +1,5 @@
 ---
-import { link,bi,type Lang,email,github } from '../data/site'
+import { link,bi,type Lang,email,github,campusPhoto } from '../data/site'
 import { experience, research, honors, practice } from '../data/profile'
 import Icon from '../components/Icon.astro'
 import Entries from '../components/Entries.astro'
@@ -20,7 +20,7 @@ const t=(en:string,zh:string)=>bi(en,zh)[lang]
     <p class="lead">{t('I study accounting and computer science at Sun Yat-sen University in Guangzhou. I co-founded Audilect to build software for audit teams.','我在广州的中山大学主修会计学、辅修计算机科学，和伙伴们一起创办了 Audilect 全链智审，为审计团队开发软件。')}</p>
     <p>{t('One of my first tools was a spreadsheet for library shifts. A shift swap used to mean counting everyone’s hours again. Today I work on a similar problem at a different scale. When an auditor changes one figure, what else needs a second look?','我最早做的工具之一，是图书馆学生助理的排班表。过去每次换班，都得重新算一遍大家的工时。今天做审计工具时，我依然会想一个类似的问题。改动一笔数字后，还有哪些地方值得再看一遍？')}</p>
     <div class="actions"><a class="button" href={link(lang,'cv')}>{t('View CV','查看简历')} <Icon name="right"/></a><a class="text-link" href={link(lang,'gallery')}>{t('View gallery','浏览影像')} <Icon/></a></div></div>
-    <img class="portrait" src="/art/campus.webp" alt={t('Walking on campus at Sun Yat-sen University','走在中山大学校园的小路上')} width="800" height="1067"/>
+    <img class="portrait" src={campusPhoto.src} alt={campusPhoto.alt[lang]} width={campusPhoto.width} height={campusPhoto.height}/>
   </div>}
   {!cv && <Entries lang={lang} title={t('How I work','我的工作方式')} items={practice}/>}
   <Entries lang={lang} title={t('Experience','经历')} items={experience}/>

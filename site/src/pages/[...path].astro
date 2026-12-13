@@ -51,14 +51,19 @@ const Content=post?(await render(post)).Content:null
       <div class="prose"><Content/></div>
     </article> :
     active==='about'||active==='cv' ? <Profile {lang} cv={active==='cv'}/> :
-    <div class="wrap inner">
-      <div class="page-head"><h1>{heading}<span>.</span></h1><p class="lead">{description}</p></div>
-      {active==='projects' && <Projects {lang} all/>}
-      {active==='blog' && <Writing {lang}/>}
-      {active==='gallery' && <Gallery {lang}/>}
-      {active==='contact' && <div class="list channels">
-        <a class="row" href={'mailto:'+email}><span class="meta">{t('Email','邮箱')}</span><h2>{email}</h2><Icon/></a>
-        <a class="row" href={github}><span class="meta">GitHub</span><h2>liu-jincheng</h2><Icon/></a>
-      </div>}
+    <div class="inner">
+      <div class:list={['page-head',{'contact-head':active==='contact'}]}>
+        {active==='contact' && <img class="landscape" src="/art/ridge.webp" width="2041" height="770" alt=""/>}
+        <div class="wrap"><h1>{heading}<span>.</span></h1><p class="lead">{description}</p></div>
+      </div>
+      <div class="wrap">
+        {active==='projects' && <Projects {lang} all/>}
+        {active==='blog' && <Writing {lang}/>}
+        {active==='gallery' && <Gallery {lang}/>}
+        {active==='contact' && <div class="list channels">
+          <a class="row" href={'mailto:'+email}><span class="meta">{t('Email','邮箱')}</span><h2>{email}</h2><Icon/></a>
+          <a class="row" href={github}><span class="meta">GitHub</span><h2>liu-jincheng</h2><Icon/></a>
+        </div>}
+      </div>
     </div>}
 </Shell>
