@@ -264,4 +264,23 @@ body:has(dialog[open]) {overflow:hidden}
   .entry h3 {font-size:12pt}
   .entry p {font-size:10pt;max-width:none}
   .actions,.lead {margin-top:6pt}
+
+  /* Keep the public CV legible on a single A4 sheet. */
+  body:has(.cv) {display:block;min-height:auto}
+  .cv {padding:3mm 4mm;line-height:1.25}
+  .cv .page-head {padding:0 0 8pt;display:grid;grid-template-columns:1fr auto}
+  .cv .eyebrow {display:none}
+  .cv h1 {margin:0;font-size:25pt}
+  .cv .lead {grid-column:1;max-width:none;margin-top:4pt;font-size:11pt}
+  .cv .actions {grid-column:2;grid-row:1/3;display:grid;gap:3pt;text-align:right;margin:0}
+  .cv .text-link {display:block;font-size:9pt;min-height:0}
+  .cv .text-link[href^="https://github.com/"] {font-size:0}
+  .cv .text-link[href^="https://github.com/"]:after {content:attr(href);font-size:9pt}
+  .cv .entries {display:block;padding:7pt 0}
+  .cv .entries h2 {font-size:15pt;line-height:1.1;margin-bottom:5pt}
+  .cv .entry {grid-template-columns:88pt 1fr;gap:6pt}
+  .cv .entry+.entry {margin-top:5pt;padding:0;border:0}
+  .cv .entry .meta {padding:0;font-size:8pt}
+  .cv .entry h3 {font-size:10.5pt;line-height:1.2;font-weight:600;letter-spacing:0}
+  .cv .entry p {font-size:9.5pt;line-height:1.3;margin-top:1.5pt;color:#343531}
 }

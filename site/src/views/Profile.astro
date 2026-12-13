@@ -7,13 +7,13 @@ interface Props { lang:Lang; cv:boolean }
 const {lang,cv}=Astro.props
 const t=(en:string,zh:string)=>bi(en,zh)[lang]
 ---
-<div class="wrap">
+<div class:list={["wrap",{cv}]}>
   {cv ? <div class="page-head">
     <div class="eyebrow">{t('Curriculum vitae','个人简历')}</div>
     <h1>{t('Jincheng Liu','刘晋成')}</h1>
     <p class="lead">{t('AI systems engineer and co-founder of Audilect.','AI 系统工程师，Audilect 全链智审联合创始人。')}</p>
     <div class="actions"><a class="text-link" href={'mailto:'+email}>{email} <Icon/></a><a class="text-link" href={github}>GitHub <Icon/></a>
-    <button class="text-link" hidden id="print">{t('Print CV','打印简历')} <Icon name="down"/></button></div>
+    <button class="text-link" hidden id="print">{t('Print or save PDF','打印或存为 PDF')} <Icon name="down"/></button></div>
     <script is:inline>const printButton=document.getElementById('print');printButton.hidden=false;printButton.onclick=()=>window.print()</script>
   </div> : <div class="page-head split">
     <div><div class="eyebrow">{t('About me','关于我')}</div><h1>{t('Jincheng Liu','刘晋成')}</h1>

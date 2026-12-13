@@ -32,4 +32,6 @@ Both `dist/` and `offline/` are disposable generated output directories. Only `d
 
 Optional structural and simulated interaction tests can run with `node tests/dom.cjs` when jsdom 20 and axe-core 4 are available locally. They cover menu state, Escape, focus, gallery navigation, print dispatch and the fictional example. Native dialogs and matchMedia are simulated. No layout or contrast claim follows from those checks.
 
-Before release, review both languages in a real browser, including keyboard navigation and zoom. Check the full gallery, CV print layout and old article URLs. An approved deployment would need to serve the build output instead of the old static root. The review branch alone deliberately does not switch the live site.
+After `npm test`, run `node tests/browser.mjs` and open `.astro/browser-review/check.html` in a browser. The runner uses an instrumented copy of the offline site at five viewport widths to check overflow, image decoding, responsive navigation, gallery navigation and disclosures. It leaves both builds untouched. Keep the tab open until the count finishes. Test focus with a real click and Escape in the mobile frame of `offline/compare.html`, since browsers may suppress focus in background frames.
+
+For the CV, use Print or save PDF and inspect A4 portrait at 100% in both languages. Before release, check zoom, physical phones and additional browser engines. An approved deployment would need to serve the build output instead of the old static root. The review branch alone deliberately does not switch the live site.
