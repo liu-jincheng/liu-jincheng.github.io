@@ -56,14 +56,19 @@
     enable()
     notice(t('Submitting your note…','正在提交留言…'))
     const controller=new AbortController()
-    const timeout=setTimeout(()=>controller.abort(),12000)
+    const slow=setTimeout(()=>notice(t('Still waiting for confirmation. Please don’t submit again.','正在等待确认，请勿重复提交。')),8000)
+    const timeout=setTimeout(()=>controller.abort(),30000)
     try{
       const response=await fetch('https://formsubmit.co/ajax/'+form.dataset.to,{
-        method:'POST',body:JSON.stringify(d.payload),credentials:'omit',redirect:'error',
-        headers:{'Content-Type':'application/json',Accept:'application/json'},signal:controller.signal
+        method:'POST',body:new URLSearchParams(d.payload),credentials:'omit',redirect:'error',
+        headers:{Accept:'application/json'},signal:controller.signal
       })
       const result=await response.json()
-      if(!response.ok||![true,'true'].includes(result?.success)||/activat|confirm your email/i.test(result.message||''))throw Error()
+      if(/activat|confirm your email/i.test(result?.message||'')){
+        notice(t('Mail forwarding needs activation by the site owner. Your text is still here. Please use email for now.','网站的邮件转发还需站主激活，留言已保留。请先改用邮件发送。'),'activation')
+        return
+      }
+      if(!response.ok||![true,'true'].includes(result?.success))throw Error()
       accepted=true
       form.reset()
       update()
@@ -73,6 +78,7 @@
     }catch{
       notice(t('Submission unconfirmed. Your text is still here. You can send it by email or copy the draft.','暂时无法确认提交结果，内容已保留。你可以改用邮件发送，或复制草稿。'),'error')
     }finally{
+      clearTimeout(slow)
       clearTimeout(timeout)
       busy=false
       for(const el of fields)el.disabled=false
